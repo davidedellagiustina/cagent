@@ -1,0 +1,16 @@
+services:
+  cage:
+    init: true
+    user: 0:0 # Maps to host user on rootless Docker
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges=true]
+    working_dir: /workspace
+    environment:
+      COLORTERM: truecolor
+      TAR_OPTIONS: --no-same-owner
+
+  sidecar:
+    image: caddy:alpine
+    restart: unless-stopped
+    volumes:
+      - ./sidecar/config/Caddyfile:/etc/caddy/Caddyfile:ro

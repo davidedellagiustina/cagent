@@ -1,0 +1,15 @@
+(proxy-common) {
+    transport http {
+        # Caddy needs a public DNS server to avoid looping back to itself
+        resolvers 1.1.1.1
+    }
+}
+
+router.eu.requesty.ai {
+    reverse_proxy https://router.eu.requesty.ai {
+        header_up Host router.eu.requesty.ai
+        header_up Authorization "Bearer {$REQUESTY_API_KEY}"
+        import proxy-common
+    }
+}
+# Add other routes here

@@ -1,0 +1,23 @@
+# These recipes can be integrated into your
+# project's justfile, if you already have one
+
+compose_file := "./compose.yml"
+
+# Show all available recipes
+_default:
+    @just -l
+
+# Start the cagen't stack
+[group("cagent")]
+cage-up:
+    docker compose -f {{ compose_file }} up -d
+
+# Stop the cagen't stack
+[group("cagent")]
+cage-down:
+    docker compose -f {{ compose_file }} down
+
+# Open a new shell in the cage container
+[group("cagent")]
+cage-enter:
+    docker compose -f {{ compose_file }} exec -it cage bash

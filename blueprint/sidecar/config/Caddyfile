@@ -1,0 +1,19 @@
+# Global config
+{
+    admin off
+    persist_config off
+    cert_issuer internal
+}
+
+# Serve local CA certificate
+:8080 {
+    handle /ca.crt {
+        rewrite * /root.crt
+        root * /data/caddy/pki/authorities/local
+        header Content-Type application/x-pem-file
+        file_server
+    }
+}
+
+# Import additional rules
+import /etc/caddy/routes/*.caddy

@@ -1,0 +1,41 @@
+name: cagent-example # Project name
+
+services:
+  cage:
+    build: ./cage/build
+    image: localhost/cagent-example # Name of the built image
+    extends:
+      file: &blueprint ../blueprint/compose.yml # Must point to your local `cagen't` repo clone
+      service: cage
+    depends_on: [sidecar]
+    networks: [cagenet]
+    volumes:
+      - .:/workspace:rw # Project files
+      - pi-data:/root/.pi/agent:rw # Stateful agent data (optional)
+      # Add config files, global AGENTS.md, etc. here
+      # They can be stored at `./cage/config`
+
+  sidecar:
+    extends:
+      file: *blueprint
+      service: sidecar
+    networks:
+      cagenet:
+        aliases:
+          - router.eu.requesty.ai
+          # Add endpoints to be proxied here
+    volumes:
+      - ./sidecar/config/Caddyfile:/etc/caddy/routes/sidecar.caddy:ro
+    environment:
+      REQUESTY_API_KEY: rqsty-sk-xxx...
+      # Add secrets to be injected here, or using `env_file`
+
+volumes:
+  pi-data:
+
+networks:
+  cagenet:
+    driver: bridge
+    attachable: false
+    enable_ipv4: true
+    enable_ipv6: false
